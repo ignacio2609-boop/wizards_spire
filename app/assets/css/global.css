@@ -3,6 +3,21 @@
   themes: false;
 }
 
+/* `dark:` follows the night theme, whether chosen or taken from the system.
+   The noinspection comments: WebStorm doesn't know Tailwind's @slot yet. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      /*noinspection CssInvalidAtRule*/
+      @slot;
+    }
+  }
+  &:where([data-theme='torre-noche'] *) {
+    /*noinspection CssInvalidAtRule*/
+    @slot;
+  }
+}
+
 @plugin 'daisyui/theme' {
   name: 'torre-dia';
   default: true;

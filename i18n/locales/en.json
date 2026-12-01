@@ -4,6 +4,9 @@
     "language": {
       "label": "Language"
     },
+    "theme": {
+      "toggle": "Switch between day and night"
+    },
     "alignments": {
       "lawfulGood": "Lawful Good",
       "neutralGood": "Neutral Good",
