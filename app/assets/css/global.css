@@ -1,2 +1,78 @@
 @import 'tailwindcss';
-@plugin 'daisyui';
+@plugin 'daisyui' {
+  themes: false;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'torre-dia';
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #f6ecd4;
+  --color-base-200: #e8d6ad;
+  --color-base-300: #cdb386;
+  --color-base-content: #2c1c10;
+  --color-primary: #8a5a10;
+  --color-primary-content: #fff6e3;
+  --color-secondary: #5b3fb0;
+  --color-secondary-content: #f6f1ff;
+  --color-accent: #2f6f62;
+  --color-accent-content: #effaf6;
+  --color-neutral: #3a2a1c;
+  --color-neutral-content: #f6ecd4;
+  --color-info: #2d5a8a;
+  --color-info-content: #f2f6fb;
+  --color-success: #3f6b2a;
+  --color-success-content: #f1f7ea;
+  --color-warning: #a14d0f;
+  --color-warning-content: #fff1e6;
+  --color-error: #8f2a22;
+  --color-error-content: #fbefe0;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'torre-noche';
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #171a38;
+  --color-base-200: #0e1026;
+  --color-base-300: #2a2f5a;
+  --color-base-content: #ebe6f5;
+  --color-primary: #f2b54e;
+  --color-primary-content: #1d1305;
+  --color-secondary: #a58af5;
+  --color-secondary-content: #140b2e;
+  --color-accent: #6cc4b0;
+  --color-accent-content: #0b1f1a;
+  --color-neutral: #0a0b1a;
+  --color-neutral-content: #ebe6f5;
+  --color-info: #7fb0e6;
+  --color-info-content: #0b1a2b;
+  --color-success: #8fcf7a;
+  --color-success-content: #0f1f09;
+  --color-warning: #f0954a;
+  --color-warning-content: #2a1204;
+  --color-error: #e4705f;
+  --color-error-content: #1f0705;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
