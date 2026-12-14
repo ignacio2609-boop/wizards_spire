@@ -40,6 +40,13 @@
   },
   "create": {
     "title": "Create your character",
+    "floors": {
+      "label": "Floors of the tower",
+      "concept": "Concept",
+      "abilities": "Ability scores",
+      "summary": "Summary",
+      "goTo": "Go up to {floor}"
+    },
     "form": {
       "characterName": "Character name",
       "playerName": "Player name",
@@ -83,6 +90,9 @@
         "placeholder": "Select how to spread it",
         "noBackground": "Choose a background to spread its increase."
       }
+    },
+    "summary": {
+      "intro": "The wizard looks over your character: your sheet is ready."
     }
   }
 }

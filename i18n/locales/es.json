@@ -40,6 +40,13 @@
   },
   "create": {
     "title": "Crea tu personaje",
+    "floors": {
+      "label": "Plantas de la torre",
+      "concept": "Concepto",
+      "abilities": "Características",
+      "summary": "Resumen",
+      "goTo": "Subir a {floor}"
+    },
     "form": {
       "characterName": "Nombre del personaje",
       "playerName": "Nombre del jugador",
@@ -83,6 +90,9 @@
         "placeholder": "Selecciona cómo repartirla",
         "noBackground": "Elige un trasfondo para repartir su mejora."
       }
+    },
+    "summary": {
+      "intro": "El mago repasa tu personaje: tu ficha está lista."
     }
   }
 }
