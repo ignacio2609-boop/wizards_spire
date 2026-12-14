@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime';
 import { PDFDocument } from 'pdf-lib';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Locale } from 'vue-i18n';
 import { defineComponent, h } from 'vue';
 import { useCharacterStore } from '~/stores/character';
@@ -81,5 +81,45 @@ describe('useCharacterSheet', () => {
     expect(form.getTextField('strSave').getText()).toBe('-1');
     expect(form.getCheckBox('strSaveProf').isChecked()).toBe(false);
     expect(form.getTextField('dex').getText()).toBeUndefined();
+  });
+});
+
+describe('openFilledSheet', () => {
+  const fakeTab = () => ({ location: { href: '' }, close: vi.fn() });
+
+  afterEach(() => {
+    useCharacterStore().$reset();
+    vi.restoreAllMocks();
+  });
+
+  it('shows the filled sheet in a new tab, named after the character', async () => {
+    useCharacterStore().concept.characterName = 'Íñigo';
+    const tab = fakeTab();
+    vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window);
+    const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:sheet');
+
+    await (await useSheet()).openFilledSheet();
+
+    const sheet = createObjectURL.mock.calls[0]?.[0] as File;
+    expect(sheet.name).toBe('Íñigo.pdf');
+    expect(sheet.type).toBe('application/pdf');
+    expect(tab.location.href).toBe('blob:sheet');
+  });
+
+  it('fails when the browser blocks the tab', async () => {
+    vi.spyOn(window, 'open').mockReturnValue(null);
+
+    await expect((await useSheet()).openFilledSheet()).rejects.toThrow(/blocked/);
+  });
+
+  it('closes the tab when the sheet cannot be shown', async () => {
+    const tab = fakeTab();
+    vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window);
+    vi.spyOn(URL, 'createObjectURL').mockImplementation(() => {
+      throw new Error('out of memory');
+    });
+
+    await expect((await useSheet()).openFilledSheet()).rejects.toThrow('out of memory');
+    expect(tab.close).toHaveBeenCalled();
   });
 });

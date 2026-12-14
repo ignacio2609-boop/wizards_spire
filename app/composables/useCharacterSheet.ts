@@ -6,6 +6,9 @@ import { useCharacterStore } from '~/stores/character';
 import { STARTING_LEVEL } from '~/types/character';
 import type { SheetLabels } from '~/utils/genericSheet';
 
+// Kept until the next sheet is opened, so the tab showing it can still save it
+let openedSheetUrl: string | undefined;
+
 export const useCharacterSheet = () => {
   const { locale, t, loadLocaleMessages } = useI18n();
   const { concept, abilityScores, savingThrowProficiencies } = storeToRefs(useCharacterStore());
@@ -45,15 +48,23 @@ export const useCharacterSheet = () => {
     );
   };
 
-  const downloadFilledSheet = async (): Promise<void> => {
-    const bytes = await buildFilledSheet();
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = sheetFileName(concept.value.characterName);
-    link.click();
-    URL.revokeObjectURL(url);
+  const openFilledSheet = async (): Promise<void> => {
+    // Opened before the await: past it the browser no longer ties the tab to the click and blocks it
+    const tab = window.open('', '_blank');
+    if (!tab) throw new Error('The browser blocked the tab for the sheet');
+
+    try {
+      const bytes = await buildFilledSheet();
+      if (openedSheetUrl) URL.revokeObjectURL(openedSheetUrl);
+      openedSheetUrl = URL.createObjectURL(
+        new File([bytes], sheetFileName(concept.value.characterName), { type: 'application/pdf' })
+      );
+      tab.location.href = openedSheetUrl;
+    } catch (error) {
+      tab.close();
+      throw error;
+    }
   };
 
-  return { sheetLocale, emptySheetUrl, buildFilledSheet, downloadFilledSheet };
+  return { sheetLocale, emptySheetUrl, buildFilledSheet, openFilledSheet };
 };

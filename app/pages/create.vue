@@ -30,20 +30,20 @@ const classOptions = computed(() => toOptions('classes', classes));
 const speciesOptions = computed(() => toOptions('species', species));
 const backgroundOptions = computed(() => toOptions('backgrounds', backgrounds));
 
-const { emptySheetUrl, downloadFilledSheet } = useCharacterSheet();
-const isDownloading = ref(false);
-const downloadFailed = ref(false);
+const { emptySheetUrl, openFilledSheet } = useCharacterSheet();
+const isOpening = ref(false);
+const openFailed = ref(false);
 
 const onSubmit = async () => {
-  isDownloading.value = true;
-  downloadFailed.value = false;
+  isOpening.value = true;
+  openFailed.value = false;
   try {
-    await downloadFilledSheet();
+    await openFilledSheet();
   } catch (error) {
     console.error(error);
-    downloadFailed.value = true;
+    openFailed.value = true;
   } finally {
-    isDownloading.value = false;
+    isOpening.value = false;
   }
 };
 </script>
@@ -194,13 +194,13 @@ const onSubmit = async () => {
         <button
           type="submit"
           class="btn btn-primary"
-          :disabled="isDownloading"
+          :disabled="isOpening"
         >
           <span
-            v-if="isDownloading"
+            v-if="isOpening"
             class="loading loading-spinner"
           />
-          {{ $t('create.form.downloadSheet') }}
+          {{ $t('create.form.viewSheet') }}
         </button>
         <a
           :href="emptySheetUrl"
@@ -210,11 +210,11 @@ const onSubmit = async () => {
           {{ $t('create.form.downloadEmptySheet') }}
         </a>
         <div
-          v-if="downloadFailed"
+          v-if="openFailed"
           role="alert"
           class="alert alert-error"
         >
-          {{ $t('create.form.downloadError') }}
+          {{ $t('create.form.sheetError') }}
         </div>
       </div>
     </form>

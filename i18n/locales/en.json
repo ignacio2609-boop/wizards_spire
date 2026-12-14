@@ -51,9 +51,9 @@
       "speciesPlaceholder": "Select a species",
       "alignment": "Alignment",
       "alignmentPlaceholder": "Select an alignment",
-      "downloadSheet": "Download sheet",
+      "viewSheet": "View sheet",
       "downloadEmptySheet": "Download empty sheet",
-      "downloadError": "The sheet could not be generated. Please try again."
+      "sheetError": "The sheet could not be generated. Please try again."
     },
     "abilities": {
       "title": "Ability scores",
