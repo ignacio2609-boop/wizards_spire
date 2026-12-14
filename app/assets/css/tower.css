@@ -1,6 +1,5 @@
-/* The wizard's tower on the left page of the grimoire, a placeholder drawing in ink and washes.
-   Its colours live in these variables, for the night theme to redefine. Conventions in
-   docs/style/grimoire.md. */
+/* The wizard's tower in the tower panel, a placeholder drawing in ink and washes. Its colours live
+   in these variables, for the night theme to redefine. Conventions in docs/style/creation.md. */
 :root {
   --tower-ink: #3a2414;
   --tower-wash: rgb(168 132 88 / 0.22);

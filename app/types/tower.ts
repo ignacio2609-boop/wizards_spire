@@ -3,9 +3,9 @@ export const TOWER_FLOORS = ['concept', 'abilities', 'summary'] as const;
 
 export type TowerFloor = (typeof TOWER_FLOORS)[number];
 
-// Going up a floor turns the page forward, like reading on; going down turns it back
-export interface TowerTurn {
+// A move between two floors: each theme animates going up and going down its own way
+export interface TowerMove {
   from: TowerFloor;
   to: TowerFloor;
-  direction: 'forward' | 'back';
+  direction: 'up' | 'down';
 }

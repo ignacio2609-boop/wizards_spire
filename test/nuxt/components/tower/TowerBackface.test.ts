@@ -1,31 +1,31 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime';
 import { afterEach, describe, expect, it } from 'vitest';
-import TowerVerso from '~/components/tower/TowerVerso.vue';
+import TowerBackface from '~/components/tower/TowerBackface.vue';
 
 const litFloorOf = async (route: string) => {
-  const wrapper = await mountSuspended(TowerVerso, { route });
+  const wrapper = await mountSuspended(TowerBackface, { route });
   const lit = wrapper.findAll('a').filter((link) => link.find('.is-lit').exists());
   return lit.map((link) => link.attributes('href'));
 };
 
-describe('TowerVerso', () => {
+describe('TowerBackface', () => {
   afterEach(() => {
-    useTowerTurn().value = undefined;
+    useTowerMove().value = undefined;
   });
 
-  it('lights the floor being reached on the leaf that turns over', async () => {
-    useTowerTurn().value = { from: 'concept', to: 'abilities', direction: 'forward' };
+  it('lights the floor being reached on the panel that leaves', async () => {
+    useTowerMove().value = { from: 'concept', to: 'abilities', direction: 'up' };
 
     expect(await litFloorOf('/create/concept')).toEqual(['/create/abilities']);
   });
 
-  it('lights the floor being left on the leaf that comes back', async () => {
-    useTowerTurn().value = { from: 'summary', to: 'abilities', direction: 'back' };
+  it('lights the floor being left on the panel that arrives', async () => {
+    useTowerMove().value = { from: 'summary', to: 'abilities', direction: 'down' };
 
     expect(await litFloorOf('/create/abilities')).toEqual(['/create/summary']);
   });
 
-  it('lights its own floor when no page has turned', async () => {
+  it('lights its own floor when nobody has moved', async () => {
     expect(await litFloorOf('/create/concept')).toEqual(['/create/concept']);
   });
 });

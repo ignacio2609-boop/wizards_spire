@@ -1,4 +1,4 @@
-import { TOWER_FLOORS, type TowerFloor, type TowerTurn } from '~/types/tower';
+import { TOWER_FLOORS, type TowerFloor, type TowerMove } from '~/types/tower';
 
 export function towerFloorPath(floor: TowerFloor): string {
   return `/create/${floor}`;
@@ -9,12 +9,12 @@ export function towerFloorAt(path: string): TowerFloor | undefined {
   return TOWER_FLOORS.find((floor) => towerFloorPath(floor) === normalized);
 }
 
-export function towerTurn(fromPath: string, toPath: string): TowerTurn | undefined {
+export function towerMove(fromPath: string, toPath: string): TowerMove | undefined {
   const from = towerFloorAt(fromPath);
   const to = towerFloorAt(toPath);
   if (!from || !to || from === to) return undefined;
 
-  const direction = TOWER_FLOORS.indexOf(to) > TOWER_FLOORS.indexOf(from) ? 'forward' : 'back';
+  const direction = TOWER_FLOORS.indexOf(to) > TOWER_FLOORS.indexOf(from) ? 'up' : 'down';
   return { from, to, direction };
 }
 

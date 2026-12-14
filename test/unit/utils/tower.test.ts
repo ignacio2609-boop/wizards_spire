@@ -5,7 +5,7 @@ import {
   towerAspectRatio,
   towerFloorAt,
   towerFloorPath,
-  towerTurn,
+  towerMove,
 } from '~/utils/tower.ts';
 
 describe('TOWER_FLOORS', () => {
@@ -48,24 +48,24 @@ describe('towerAspectRatio', () => {
   });
 });
 
-describe('towerTurn', () => {
-  it('turns the page forward when going up', () => {
-    expect(towerTurn('/create/concept', '/create/summary')).toEqual({
+describe('towerMove', () => {
+  it('goes up to a higher floor', () => {
+    expect(towerMove('/create/concept', '/create/summary')).toEqual({
       from: 'concept',
       to: 'summary',
-      direction: 'forward',
+      direction: 'up',
     });
   });
 
-  it('turns the page back when going down', () => {
-    expect(towerTurn('/create/summary', '/create/abilities')?.direction).toBe('back');
+  it('goes down to a lower floor', () => {
+    expect(towerMove('/create/summary', '/create/abilities')?.direction).toBe('down');
   });
 
   it.each([
     ['/create/concept', '/create/concept/'],
     ['/', '/create/concept'],
     ['/create/summary', '/dice'],
-  ])('turns no page from %s to %s', (from, to) => {
-    expect(towerTurn(from, to)).toBeUndefined();
+  ])('makes no move from %s to %s', (from, to) => {
+    expect(towerMove(from, to)).toBeUndefined();
   });
 });

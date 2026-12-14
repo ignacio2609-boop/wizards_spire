@@ -7,7 +7,7 @@ const open = defineModel<boolean>('open', { required: true });
 <template>
   <button
     type="button"
-    class="grimoire-bookmark"
+    class="creation-tower-toggle"
     :aria-expanded="open"
     :aria-controls="controls"
     :aria-label="$t('create.floors.label')"

@@ -1,23 +1,23 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'grimoire' });
+definePageMeta({ layout: 'creation' });
 
-const turn = useTowerTurn();
+const move = useTowerMove();
 
 onBeforeRouteUpdate((to, from) => {
-  turn.value = towerTurn(from.path, to.path);
+  move.value = towerMove(from.path, to.path);
 });
 
-// Each floor is written on its own leaf, which is what turns. Always a transition, even with no turn,
-// so the first turn doesn't remount the page
-let enteringLeaf: HTMLElement | undefined;
+// Each floor brings its own panel, which is what the themes animate (floor-up-*, floor-down-*).
+// Always a transition, even with no move, so the first move doesn't remount the page.
+let enteringPanel: HTMLElement | undefined;
 const transition = computed(() => ({
-  name: `grimoire-turn-${turn.value?.direction ?? 'none'}`,
-  onBeforeEnter: (leaf: Element) => {
-    enteringLeaf = leaf as HTMLElement;
+  name: `floor-${move.value?.direction ?? 'none'}`,
+  onBeforeEnter: (panel: Element) => {
+    enteringPanel = panel as HTMLElement;
   },
-  // Focus on the leaf that left (on its stairs) is lost with it: it goes on to the new leaf
+  // Focus on the panel that left (on its stairs) is lost with it: it goes on to the new panel
   onAfterLeave: () => {
-    if (document.activeElement === document.body) enteringLeaf?.focus();
+    if (document.activeElement === document.body) enteringPanel?.focus();
   },
 }));
 </script>
@@ -27,8 +27,8 @@ const transition = computed(() => ({
     v-slot="{ Component }"
     :transition="transition"
   >
-    <GrimoirePage
-      side="right"
+    <CreationPanel
+      kind="floor"
       tabindex="-1"
     >
       <div class="mx-auto flex max-w-xl flex-col gap-8">
@@ -36,9 +36,9 @@ const transition = computed(() => ({
         <TowerStairs />
       </div>
 
-      <template #verso>
-        <TowerVerso />
+      <template #backface>
+        <TowerBackface />
       </template>
-    </GrimoirePage>
+    </CreationPanel>
   </NuxtPage>
 </template>

@@ -1,14 +1,14 @@
 <template>
   <div>
-    <GrimoireBook>
-      <template #cover>
-        <GrimoireNavbar />
+    <CreationFrame>
+      <template #top>
+        <CreationNavbar />
       </template>
       <template #tower>
         <TowerNav />
       </template>
       <slot />
-    </GrimoireBook>
+    </CreationFrame>
     <AppFooter />
   </div>
 </template>

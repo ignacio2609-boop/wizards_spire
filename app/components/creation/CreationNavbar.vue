@@ -1,12 +1,12 @@
 <template>
-  <div class="grimoire-navbar">
+  <div class="creation-navbar">
     <NuxtLink
       to="/"
-      class="grimoire-title"
+      class="creation-navbar__title"
     >
       {{ $t('common.appName') }}
     </NuxtLink>
-    <div class="grimoire-navbar__actions">
+    <div class="creation-navbar__actions">
       <ThemeSwitcher />
       <LanguageSwitcher />
     </div>
