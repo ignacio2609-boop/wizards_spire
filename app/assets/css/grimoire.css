@@ -1,0 +1,259 @@
+/* The open grimoire of the creation pages. Its materials live outside the daisyUI tokens: the night
+   theme only has to redefine these variables. Conventions in docs/style/grimoire.md. */
+:root {
+  --grimoire-leather: #4e2a16;
+  --grimoire-leather-shade: rgb(20 8 2 / 0.6);
+  --grimoire-gold: #dcb767;
+  --grimoire-gold-glint: rgb(255 236 190 / 0.35);
+  --grimoire-paper: var(--color-base-100);
+  --grimoire-paper-edge: #c8a874;
+  --grimoire-paper-leaf: #efe2c4;
+  --grimoire-paper-age: #a8743a;
+  --grimoire-paper-burn: rgb(105 60 18 / 0.5);
+  --grimoire-gutter: rgb(64 36 12 / 0.42);
+  --grimoire-ribbon: #8a1f26;
+  --grimoire-ribbon-glint: #b8434a;
+  --grimoire-ribbon-shade: #4d0c12;
+  --grimoire-leather-texture: url('/textures/leather.jpg');
+  --grimoire-paper-wear: url('/textures/paper-wear.jpg');
+  --grimoire-wear-width: 3.5rem;
+}
+
+.grimoire {
+  position: relative;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 0 clamp(0.5rem, 1.6vw, 1.5rem) clamp(0.5rem, 1.6vw, 1.5rem);
+  background-color: var(--grimoire-leather);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, transparent 45%, var(--grimoire-leather-shade) 100%),
+    var(--grimoire-leather-texture);
+  background-size:
+    100% 100%,
+    24rem auto;
+  background-blend-mode: normal, multiply;
+}
+
+/* Gilt fillet tooled into the leather, along the edges of the cover */
+.grimoire::before {
+  content: '';
+  position: absolute;
+  inset: 0.3rem;
+  border: 1px solid var(--grimoire-gold);
+  border-radius: 0.25rem;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.grimoire-cover {
+  position: relative;
+  z-index: 20;
+  flex: none;
+}
+
+.grimoire-navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-inline: 0.75rem;
+}
+
+.grimoire-navbar__actions {
+  display: flex;
+  grid-column: 3;
+  justify-self: end;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Gold on the leather, like the title; the dropdown menus below stay on paper */
+.grimoire-navbar__actions > * > .btn,
+.grimoire-navbar__actions > .btn {
+  --btn-fg: var(--grimoire-gold);
+  --btn-rest-fg: var(--grimoire-gold);
+}
+
+.grimoire-navbar__actions > * > .btn:hover,
+.grimoire-navbar__actions > .btn:hover {
+  background-color: color-mix(in oklab, var(--grimoire-gold) 15%, transparent);
+}
+
+.grimoire-title {
+  grid-column: 2;
+  font-family: 'IM Fell English SC', Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  color: var(--grimoire-gold);
+  text-shadow:
+    0 1px 0 var(--grimoire-gold-glint),
+    0 -1px 0 var(--grimoire-leather-shade);
+}
+
+.grimoire-spread {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  filter: drop-shadow(0 0.5rem 0.75rem rgb(0 0 0 / 0.45));
+}
+
+.grimoire-page {
+  position: relative;
+  min-height: 0;
+}
+
+/* The sheet of paper behind the content: plain where the content sits, and worn along its edges.
+   The filter (in GrimoireBook) roughens its outline; the content, outside it, stays sharp. */
+.grimoire-page__sheet {
+  position: absolute;
+  inset: 0;
+  background-color: var(--grimoire-paper);
+  background-image: var(--grimoire-page-gutter);
+  box-shadow:
+    inset 0 0 0.6rem var(--grimoire-paper-burn),
+    var(--grimoire-page-leaves);
+  filter: url('#grimoire-rough-edge');
+}
+
+/* Stains of age, only in a band along the edges */
+.grimoire-page__sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--grimoire-paper-age);
+  background-image: var(--grimoire-paper-wear);
+  background-size: 24rem auto;
+  background-blend-mode: screen;
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(to right, #000, transparent var(--grimoire-wear-width)),
+    linear-gradient(to left, #000, transparent var(--grimoire-wear-width)),
+    linear-gradient(to bottom, #000, transparent var(--grimoire-wear-width)),
+    linear-gradient(to top, #000, transparent var(--grimoire-wear-width));
+  mask-composite: add;
+}
+
+.grimoire-page__content {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* The crease of the binding, on the inner edge of each page */
+.grimoire-page--left {
+  --grimoire-page-gutter: linear-gradient(
+    to left,
+    var(--grimoire-gutter) 0,
+    transparent 1.75rem,
+    transparent 100%
+  );
+  --grimoire-page-leaves: 0 0 transparent;
+}
+
+.grimoire-page--right {
+  --grimoire-page-gutter: linear-gradient(
+    to right,
+    var(--grimoire-gutter) 0,
+    transparent 2.25rem,
+    transparent 100%
+  );
+  /* The stacked leaves of the pages still to read, on the outer edge */
+  --grimoire-page-leaves:
+    1px 1px 0 var(--grimoire-paper-leaf), 2px 2px 0 var(--grimoire-paper-edge),
+    3px 3px 0 var(--grimoire-paper-leaf), 4px 4px 0 var(--grimoire-paper-edge);
+}
+
+/* Fabric ribbon that marks the tower page when the book is closed to a single page */
+.grimoire-bookmark {
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  width: 1.5rem;
+  height: 5.5rem;
+  cursor: pointer;
+  background: linear-gradient(
+    90deg,
+    var(--grimoire-ribbon-shade),
+    var(--grimoire-ribbon) 30%,
+    var(--grimoire-ribbon-glint) 50%,
+    var(--grimoire-ribbon) 70%,
+    var(--grimoire-ribbon-shade)
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
+  transition: height 0.3s ease;
+}
+
+.grimoire-bookmark[aria-expanded='true'] {
+  height: 7rem;
+}
+
+.grimoire-bookmark:focus-visible {
+  outline: 2px solid var(--grimoire-gold);
+  outline-offset: 2px;
+}
+
+@media (width < 64rem) {
+  /* The tower page turns in from the spine over the page being read */
+  .grimoire-page--left {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    transform-origin: left center;
+    transform: perspective(160rem) rotateY(-90deg);
+    visibility: hidden;
+    transition:
+      transform 0.45s ease,
+      visibility 0s linear 0.45s;
+  }
+
+  .grimoire-page--left.is-open {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 0.45s ease,
+      visibility 0s;
+  }
+}
+
+/* Open book, framed on the page being read: the left page runs off the screen, and only the
+   strip next to the spine shows, wide enough for the tower */
+@media (width >= 64rem) {
+  .grimoire {
+    padding-left: 0;
+  }
+
+  /* The cover's left edge, fillet included, is off the screen too */
+  .grimoire::before {
+    left: -1rem;
+  }
+
+  .grimoire-spread {
+    grid-template-columns: clamp(13rem, 20vw, 26rem) minmax(0, 1fr);
+  }
+
+  /* Past the screen on the left, and under the right page by the spine, so the rough outline
+     shows only at the top and bottom */
+  .grimoire-page--left .grimoire-page__sheet {
+    left: -1rem;
+    right: -0.75rem;
+  }
+
+  .grimoire-bookmark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grimoire-bookmark,
+  .grimoire-page--left,
+  .grimoire-page--left.is-open {
+    transition: none;
+  }
+}
