@@ -24,6 +24,16 @@ describe('TowerNav', () => {
     expect(lit.map((link) => link.attributes('href'))).toEqual(['/create/abilities']);
   });
 
+  it('lights the floor it is given instead of the current one', async () => {
+    const wrapper = await mountSuspended(TowerNav, {
+      route: '/create/abilities',
+      props: { lit: 'summary' },
+    });
+
+    const lit = wrapper.findAll('a').filter((link) => link.find('.is-lit').exists());
+    expect(lit.map((link) => link.attributes('href'))).toEqual(['/create/summary']);
+  });
+
   it('keeps the drawing out of the accessibility tree', async () => {
     const wrapper = await mountSuspended(TowerNav, { route: '/create/concept' });
 

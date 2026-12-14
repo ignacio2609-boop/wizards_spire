@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { TOWER_FLOORS } from '~/types/tower.ts';
-import { TOWER_DRAWING, towerAspectRatio, towerFloorAt, towerFloorPath } from '~/utils/tower.ts';
+import {
+  TOWER_DRAWING,
+  towerAspectRatio,
+  towerFloorAt,
+  towerFloorPath,
+  towerTurn,
+} from '~/utils/tower.ts';
 
 describe('TOWER_FLOORS', () => {
   it('keeps the summary as the top floor', () => {
@@ -39,5 +45,27 @@ describe('towerAspectRatio', () => {
     const heightOf = (floorCount: number) => TOWER_DRAWING.width / towerAspectRatio(floorCount);
 
     expect(heightOf(4) - heightOf(3)).toBeCloseTo(TOWER_DRAWING.storey);
+  });
+});
+
+describe('towerTurn', () => {
+  it('turns the page forward when going up', () => {
+    expect(towerTurn('/create/concept', '/create/summary')).toEqual({
+      from: 'concept',
+      to: 'summary',
+      direction: 'forward',
+    });
+  });
+
+  it('turns the page back when going down', () => {
+    expect(towerTurn('/create/summary', '/create/abilities')?.direction).toBe('back');
+  });
+
+  it.each([
+    ['/create/concept', '/create/concept/'],
+    ['/', '/create/concept'],
+    ['/create/summary', '/dice'],
+  ])('turns no page from %s to %s', (from, to) => {
+    expect(towerTurn(from, to)).toBeUndefined();
   });
 });

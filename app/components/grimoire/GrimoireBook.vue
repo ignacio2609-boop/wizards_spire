@@ -71,12 +71,13 @@ onKeyStroke('Escape', () => {
       >
         <slot name="tower" />
       </GrimoirePage>
-      <GrimoirePage
-        side="right"
+      <!-- Room for the right page: the page itself is a leaf that the creation page turns -->
+      <div
+        class="grimoire-recto"
         :inert="isTowerOpen"
       >
         <slot />
-      </GrimoirePage>
+      </div>
     </div>
   </div>
 </template>

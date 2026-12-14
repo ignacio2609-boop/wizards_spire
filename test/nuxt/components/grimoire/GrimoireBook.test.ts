@@ -28,7 +28,7 @@ describe('GrimoireBook', () => {
       towerPage.attributes('id')
     );
     expect(towerPage.classes()).toContain('is-open');
-    expect(wrapper.find('.grimoire-page--right').attributes()).toHaveProperty('inert');
+    expect(wrapper.find('.grimoire-recto').attributes()).toHaveProperty('inert');
     wrapper.unmount();
   });
 

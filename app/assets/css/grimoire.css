@@ -17,6 +17,11 @@
   --grimoire-leather-texture: url('/textures/leather.jpg');
   --grimoire-paper-wear: url('/textures/paper-wear.jpg');
   --grimoire-wear-width: 3.5rem;
+  /* The strip of the left page that shows by the spine, where the tower stands */
+  --grimoire-strip: clamp(13rem, 20vw, 26rem);
+  --grimoire-strip-padding: clamp(1rem, 2vw, 1.75rem);
+  --grimoire-turn-duration: 0.8s;
+  --grimoire-turn-perspective: 300vw;
 }
 
 .grimoire {
@@ -138,6 +143,17 @@
   mask-composite: add;
 }
 
+/* Pages take the focus only to pass it on (tower opened, page turned): no ring around them */
+.grimoire-page:focus {
+  outline: none;
+}
+
+/* Front faces: hidden once the leaf turns past the edge */
+.grimoire-page__sheet,
+.grimoire-page__content {
+  backface-visibility: hidden;
+}
+
 .grimoire-page__content {
   position: relative;
   height: 100%;
@@ -147,11 +163,12 @@
 
 /* Narrow, and all of it for the tower */
 .grimoire-page--left .grimoire-page__content {
-  padding: clamp(1rem, 2vw, 1.75rem);
+  padding: var(--grimoire-strip-padding);
 }
 
-/* The crease of the binding, on the inner edge of each page */
-.grimoire-page--left {
+/* The crease of the binding, on the inner edge of each page. The back of a leaf is a left page. */
+.grimoire-page--left,
+.grimoire-page__verso {
   --grimoire-page-gutter: linear-gradient(
     to left,
     var(--grimoire-gutter) 0,
@@ -172,6 +189,104 @@
   --grimoire-page-leaves:
     1px 1px 0 var(--grimoire-paper-leaf), 2px 2px 0 var(--grimoire-paper-edge),
     3px 3px 0 var(--grimoire-paper-leaf), 4px 4px 0 var(--grimoire-paper-edge);
+}
+
+/* The right page is a leaf per floor; while one turns, both leaves share the place */
+.grimoire-recto {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+
+.grimoire-recto > * {
+  grid-area: 1 / 1;
+}
+
+/* The back of the leaf, turned over: only shown while it turns */
+.grimoire-page__verso {
+  display: none;
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* The tower on the back, where the tower page shows: by the spine, on its right edge */
+.grimoire-page__verso-content {
+  position: relative;
+  width: var(--grimoire-strip);
+  height: 100%;
+  margin-left: auto;
+  padding: var(--grimoire-strip-padding);
+}
+
+/* Going up, the leaf of the floor turns over onto the tower page; going down, a leaf comes back
+   from it. The leaf underneath waits for the turn. */
+.grimoire-turn-forward-leave-active,
+.grimoire-turn-back-enter-active {
+  z-index: 1;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: grimoire-leaf-over var(--grimoire-turn-duration) cubic-bezier(0.6, 0.05, 0.35, 1) both;
+}
+
+.grimoire-turn-back-enter-active {
+  animation-name: grimoire-leaf-back;
+}
+
+.grimoire-turn-forward-leave-active .grimoire-page__verso,
+.grimoire-turn-back-enter-active .grimoire-page__verso {
+  display: block;
+}
+
+.grimoire-turn-back-leave-active {
+  animation: grimoire-leaf-hold var(--grimoire-turn-duration) both;
+}
+
+/* A turning leaf rises over the cover */
+.grimoire-spread:has(.grimoire-turn-forward-leave-active, .grimoire-turn-back-enter-active) {
+  z-index: 30;
+}
+
+@keyframes grimoire-leaf-over {
+  from {
+    transform: perspective(var(--grimoire-turn-perspective)) rotateY(0deg);
+  }
+
+  to {
+    transform: perspective(var(--grimoire-turn-perspective)) rotateY(-180deg);
+  }
+}
+
+@keyframes grimoire-leaf-back {
+  from {
+    transform: perspective(var(--grimoire-turn-perspective)) rotateY(-180deg);
+  }
+
+  to {
+    transform: perspective(var(--grimoire-turn-perspective)) rotateY(0deg);
+  }
+}
+
+@keyframes grimoire-leaf-hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes grimoire-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes grimoire-fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Fabric ribbon that marks the tower page when the book is closed to a single page */
@@ -240,7 +355,7 @@
   }
 
   .grimoire-spread {
-    grid-template-columns: clamp(13rem, 20vw, 26rem) minmax(0, 1fr);
+    grid-template-columns: var(--grimoire-strip) minmax(0, 1fr);
   }
 
   /* Past the screen on the left, and under the right page by the spine, so the rough outline
@@ -255,10 +370,37 @@
   }
 }
 
+/* With the book closed the tower page isn't there to land on: the back of the leaf is blank */
+@media (width < 64rem) {
+  .grimoire-page__verso-content {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grimoire-bookmark,
   .grimoire-page--left,
   .grimoire-page--left.is-open {
     transition: none;
+  }
+
+  /* No turn: the leaves cross-fade */
+  .grimoire-turn-forward-leave-active {
+    transform: none;
+    animation: grimoire-fade-out 0.2s ease both;
+  }
+
+  .grimoire-turn-back-enter-active {
+    transform: none;
+    animation: grimoire-fade-in 0.2s ease both;
+  }
+
+  .grimoire-turn-back-leave-active {
+    animation-duration: 0.2s;
+  }
+
+  .grimoire-turn-forward-leave-active .grimoire-page__verso,
+  .grimoire-turn-back-enter-active .grimoire-page__verso {
+    display: none;
   }
 }

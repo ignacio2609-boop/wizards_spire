@@ -1,5 +1,11 @@
 <script setup lang="ts">
+import type { TowerFloor } from '~/types/tower';
+
+// The floor shown as current; by default, the one of the route
+const props = defineProps<{ lit?: TowerFloor }>();
+
 const { floors, current } = useTowerFloors();
+const litFloor = computed(() => props.lit ?? current.value);
 
 // Top floor first, as the tower is read from its roof down
 const storeysTopDown = computed(() => floors.map((floor, level) => ({ floor, level })).reverse());
@@ -24,11 +30,11 @@ const drawingStyle = { '--tower-aspect-ratio': towerAspectRatio(floors.length) }
           <NuxtLink
             :to="towerFloorPath(floor)"
             class="tower-floor"
-            :aria-current="floor === current ? 'page' : undefined"
+            :aria-current="floor === litFloor ? 'page' : undefined"
           >
             <TowerStorey
               :level="level"
-              :lit="floor === current"
+              :lit="floor === litFloor"
             />
             <span class="tower-floor__label">{{ $t(`create.floors.${floor}`) }}</span>
           </NuxtLink>
