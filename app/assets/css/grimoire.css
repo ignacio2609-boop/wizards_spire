@@ -145,6 +145,11 @@
   padding: clamp(1.25rem, 4vw, 3.5rem);
 }
 
+/* Narrow, and all of it for the tower */
+.grimoire-page--left .grimoire-page__content {
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
 /* The crease of the binding, on the inner edge of each page */
 .grimoire-page--left {
   --grimoire-page-gutter: linear-gradient(

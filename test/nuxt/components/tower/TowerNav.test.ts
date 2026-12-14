@@ -16,4 +16,19 @@ describe('TowerNav', () => {
     const current = wrapper.find('a[aria-current="page"]');
     expect(current.attributes('href')).toBe('/create/abilities');
   });
+
+  it('lights the window of the current floor only', async () => {
+    const wrapper = await mountSuspended(TowerNav, { route: '/create/abilities' });
+
+    const lit = wrapper.findAll('a').filter((link) => link.find('.is-lit').exists());
+    expect(lit.map((link) => link.attributes('href'))).toEqual(['/create/abilities']);
+  });
+
+  it('keeps the drawing out of the accessibility tree', async () => {
+    const wrapper = await mountSuspended(TowerNav, { route: '/create/concept' });
+
+    const drawings = wrapper.findAll('svg');
+    expect(drawings.length).toBeGreaterThan(0);
+    expect(drawings.every((svg) => svg.attributes('aria-hidden') === 'true')).toBe(true);
+  });
 });

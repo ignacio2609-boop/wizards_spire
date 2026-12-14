@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TOWER_FLOORS } from '~/types/tower.ts';
-import { towerFloorAt, towerFloorPath } from '~/utils/tower.ts';
+import { TOWER_DRAWING, towerAspectRatio, towerFloorAt, towerFloorPath } from '~/utils/tower.ts';
 
 describe('TOWER_FLOORS', () => {
   it('keeps the summary as the top floor', () => {
@@ -25,5 +25,19 @@ describe('towerFloorAt', () => {
 
   it.each(['/create', '/create/unknown', '/dice'])('finds no floor at %s', (path) => {
     expect(towerFloorAt(path)).toBeUndefined();
+  });
+});
+
+describe('towerAspectRatio', () => {
+  it('stacks the roof, the storeys and the base', () => {
+    const { width, roof, storey, base } = TOWER_DRAWING;
+
+    expect(towerAspectRatio(3)).toBeCloseTo(width / (roof + 3 * storey + base));
+  });
+
+  it('grows a storey taller with each floor', () => {
+    const heightOf = (floorCount: number) => TOWER_DRAWING.width / towerAspectRatio(floorCount);
+
+    expect(heightOf(4) - heightOf(3)).toBeCloseTo(TOWER_DRAWING.storey);
   });
 });

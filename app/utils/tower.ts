@@ -8,3 +8,12 @@ export function towerFloorAt(path: string): TowerFloor | undefined {
   const normalized = path.replace(/\/+$/, '');
   return TOWER_FLOORS.find((floor) => towerFloorPath(floor) === normalized);
 }
+
+// Size of the pieces of the tower drawing, in the units of their viewBox
+export const TOWER_DRAWING = { width: 120, roof: 96, storey: 80, base: 44 } as const;
+
+// Width to height of the whole drawing, which grows a storey per floor
+export function towerAspectRatio(floorCount: number): number {
+  const { width, roof, storey, base } = TOWER_DRAWING;
+  return width / (roof + floorCount * storey + base);
+}

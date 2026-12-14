@@ -22,7 +22,7 @@ export default defineNuxtConfig({
   },
   // Every store is persisted unless it declares persist: false
   piniaPluginPersistedstate: { auto: true },
-  css: ['~/assets/css/global.css', '~/assets/css/grimoire.css'],
+  css: ['~/assets/css/global.css', '~/assets/css/grimoire.css', '~/assets/css/tower.css'],
   typescript: {
     // Unit tests import app code through Nuxt aliases (test/nuxt is already included by Nuxt)
     tsConfig: { include: ['../test/unit/**/*'] },
